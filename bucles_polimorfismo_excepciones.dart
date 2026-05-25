@@ -2,56 +2,75 @@ import 'dart:io';
 import 'dart:math';
 
 void main() {
+  // OBJETO
   Circulo circ = Circulo();
-  circ.radio = 20;
-  var result_area = circ.area();
-  var result_perim = circ.perimetro();
 
-  print(
-    "El area es: ${result_area} y el perimetro es: ${result_perim} el nuevo radio es : ${circ.add10()}",
-  );
-  int prev = 0, next = 1, sum;
+  circ.radio = 20;
+
+  print("Área: ${circ.area()}");
+  print("Perímetro: ${circ.perimetro()}");
+  print("Nuevo radio +10: ${circ.add10()}");
+
+  // FIBONACCI
+  int prev = 0;
+  int next = 1;
+
+  print("\nSerie Fibonacci:");
+
   for (int i = 0; i < 10; i++) {
     print(prev);
-    sum = prev + next;
+
+    int sum = prev + next;
     prev = next;
     next = sum;
   }
 
+  // DIVISIÓN CON EXCEPCIONES
   try {
-    print("Número a dividir:");
-    double n = double.parse(stdin.readLineSync()!);
+    print("\nNúmero a dividir:");
+    double numero = double.parse(stdin.readLineSync()!);
+
     print("Divisor:");
     double divisor = double.parse(stdin.readLineSync()!);
+
     if (divisor == 0) {
-      throw ArgumentError("No se puede dividir por cero!");
+      throw ArgumentError("No se puede dividir por cero");
     }
 
-    print("Resultado: ${n / divisor}");
+    double resultado = numero / divisor;
+
+    print("Resultado: $resultado");
   } on ArgumentError catch (e) {
     print(e.message);
   } catch (e) {
-    print("Error desconocido.");
+    print("Error desconocido");
   }
 }
 
-abstract class ExtraCalculations {
-  double add10();
-}
-
+// INTERFAZ
 abstract class Figura {
   double area();
   double perimetro();
 }
 
+// INTERFAZ EXTRA
+abstract class ExtraCalculations {
+  double add10();
+}
+
+// CLASE
 class Circulo implements Figura, ExtraCalculations {
   double? radio;
 
   @override
-  double area() => pi * radio! * radio!;
+  double area() {
+    return pi * radio! * radio!;
+  }
 
   @override
-  double perimetro() => 2 * pi * radio!;
+  double perimetro() {
+    return 2 * pi * radio!;
+  }
 
   @override
   double add10() {
